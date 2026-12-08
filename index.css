@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes pulseGlowRed {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(232, 56, 44, 0.55), 0 0 28px rgba(217, 41, 32, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(248, 81, 68, 0.85), 0 0 46px rgba(232, 56, 44, 0.48);
+  }
+}
+
+@keyframes pulseGlowGreen {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.5), 0 0 28px rgba(22, 163, 74, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(74, 222, 128, 0.82), 0 0 46px rgba(34, 197, 94, 0.45);
+  }
+}
+
+.cta-glow-red {
+  box-shadow: 0 0 16px rgba(232, 56, 44, 0.55);
+}
+
+.cta-glow-green {
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.5);
+}
+
+.logo-soft-glow {
+  filter: drop-shadow(0 0 10px rgba(232, 176, 87, 0.28)) drop-shadow(0 0 22px rgba(212, 150, 58, 0.14));
+}
+
+@keyframes logoTextGlowSweep {
+  0% {
+    background-position: 120% 0;
+    opacity: 0;
+  }
+  8% {
+    background-position: 120% 0;
+    opacity: 1;
+  }
+  48% {
+    background-position: -20% 0;
+    opacity: 1;
+  }
+  54%,
+  100% {
+    background-position: -20% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes borderOrbitSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes marqueeRightToLeft {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-shimmer-layer {
+  -webkit-mask-image: url('/assets/aistudio/Elegant_golden_wheat_bakery_logo_eb921da3.png');
+  mask-image: url('/assets/aistudio/Elegant_golden_wheat_bakery_logo_eb921da3.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  background: linear-gradient(
+    108deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 244, 214, 0.65) 46%,
+    rgba(255, 216, 134, 0.92) 50%,
+    rgba(255, 244, 214, 0.65) 54%,
+    transparent 65%,
+    transparent 100%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.border-orbit-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 245deg,
+    rgba(245, 197, 115, 0.3) 285deg,
+    rgba(255, 224, 152, 0.95) 325deg,
+    rgba(217, 41, 32, 0.85) 348deg,
+    transparent 360deg
+  );
+  transform: translate(-50%, -50%);
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.ticker-track-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-glow-red {
+    animation: pulseGlowRed 2.4s ease-in-out infinite;
+  }
+
+  .cta-glow-green {
+    animation: pulseGlowGreen 2.4s ease-in-out infinite;
+  }
+
+  .logo-shimmer-layer {
+    animation: logoTextGlowSweep 8s ease-in-out infinite;
+  }
+
+  .border-orbit-glow {
+    animation: borderOrbitSpin 4.2s linear infinite;
+  }
+
+  .marquee-track-ltr {
+    animation: marqueeLeftToRight 38s linear infinite;
+  }
+
+  .marquee-track-rtl {
+    animation: marqueeRightToLeft 38s linear infinite;
+  }
+
+  .ticker-track-ltr {
+    animation: marqueeLeftToRight 26s linear infinite;
+  }
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
